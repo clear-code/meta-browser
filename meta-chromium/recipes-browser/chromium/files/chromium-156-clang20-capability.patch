@@ -1,0 +1,38 @@
+From: Takuro Ashie <ashie@clear-code.com>
+Subject: [PATCH] libc++: gate capability annotations for Clang 20
+
+Clang 20 rejects capability attributes with argument pack expansions used
+in scoped_lock. Preserve locking behavior and omit these static-analysis
+annotations on older Clang.
+
+Upstream-Status: Inappropriate [older toolchain compatibility]
+
+--- a/third_party/libc++/src/include/__configuration/attributes.h
++++ b/third_party/libc++/src/include/__configuration/attributes.h
+@@ -318,7 +318,7 @@
+ #  define _LIBCPP_CAPABILITY(...)
+ #endif
+ 
+-#if __has_attribute(__acquire_capability__)
++#if __has_attribute(__acquire_capability__) && (!defined(_LIBCPP_CLANG_VER) || _LIBCPP_CLANG_VER >= 2100)
+ #  define _LIBCPP_ACQUIRE_CAPABILITY(...) __attribute__((__acquire_capability__(__VA_ARGS__)))
+ #else
+ #  define _LIBCPP_ACQUIRE_CAPABILITY(...)
+@@ -342,7 +342,7 @@
+ #  define _LIBCPP_TRY_ACQUIRE_SHARED_CAPABILITY(...)
+ #endif
+ 
+-#if __has_attribute(__release_capability__)
++#if __has_attribute(__release_capability__) && (!defined(_LIBCPP_CLANG_VER) || _LIBCPP_CLANG_VER >= 2100)
+ #  define _LIBCPP_RELEASE_CAPABILITY(...) __attribute__((__release_capability__(__VA_ARGS__)))
+ #else
+ #  define _LIBCPP_RELEASE_CAPABILITY(...)
+@@ -354,7 +354,7 @@
+ #  define _LIBCPP_RELEASE_SHARED_CAPABILITY
+ #endif
+ 
+-#if __has_attribute(__requires_capability__)
++#if __has_attribute(__requires_capability__) && (!defined(_LIBCPP_CLANG_VER) || _LIBCPP_CLANG_VER >= 2100)
+ #  define _LIBCPP_REQUIRES_CAPABILITY(...) __attribute__((__requires_capability__(__VA_ARGS__)))
+ #else
+ #  define _LIBCPP_REQUIRES_CAPABILITY(...)

@@ -44,6 +44,7 @@ SRC_URI += "\
     file://chromium-152/0013-libc-keep-ABI-annotation-pragmas-compatible-with-Cla.patch \
     file://chromium-152/0014-wayland-support-older-generated-keyboard-headers.patch \
     file://chromium-152/0015-rust-skip-profiler-builtins-for-non-profiling-builds.patch \
+    file://chromium-156-clang20-capability.patch \
     file://0001-Fix-building-gpu_host_impl.cc-on-Linux.patch \
     ${@ '' if rust_is_newer_than_190(d) else 'file://chromium-142-crabbyavif-rust18x.patch'} \
     file://fix-SYS_SECCOMP-redefinition.patch \
