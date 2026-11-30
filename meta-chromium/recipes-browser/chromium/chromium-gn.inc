@@ -46,6 +46,7 @@ SRC_URI += "\
     file://chromium-152/0015-rust-skip-profiler-builtins-for-non-profiling-builds.patch \
     file://chromium-156-clang20-capability.patch \
     file://chromium-156-openxr-vulkan-headers.patch \
+    file://chromium-156-metagen-extra-clang-flags.patch \
     file://chromium-156-node22-optimize-images.patch \
     file://0001-Fix-building-gpu_host_impl.cc-on-Linux.patch \
     ${@ '' if rust_is_newer_than_190(d) else 'file://chromium-142-crabbyavif-rust18x.patch'} \
@@ -676,3 +677,6 @@ ALLOW_EMPTY:${PN}-dev = "0"
 # ERROR: QA Issue: lib32-chromium-ozone-wayland: ELF binary /usr/bin/chromium has relocations in .text [textrel]
 INSANE_SKIP:${PN}:append:x86 = "textrel"
 INSANE_SKIP:${PN}-dbg:append = "buildpaths"
+
+# Custom compiler commands carry target/sysroot flags outside gn desc.
+GN_ARGS += 'v8_metagen_extra_clang_flags=["--target=${TARGET_SYS}","--sysroot=${STAGING_DIR_TARGET}"]'

@@ -50,6 +50,7 @@ def gn_target_arch_name(d):
 def write_toolchain_file(d, file_path):
     """Creates a complete GN toolchain file in |file_path|."""
     import string
+    import json
     # Even though we always use clang, the "clang_toolchain" GN template is too
     # restrictive in the way it sets variables such as |cxx|. Since it is just
     # a wrapper on top of the "gcc_toolchain" template, we keep using the
@@ -69,6 +70,7 @@ def write_toolchain_file(d, file_path):
         '  toolchain_args = {\n'
         '    current_cpu = "${current_cpu}"\n'
         '    current_os = "linux"\n'
+        '    v8_metagen_extra_clang_flags = ${metagen_flags}\n'
         '    is_clang = true\n'
         '  }\n'
         '}\n'
@@ -76,6 +78,7 @@ def write_toolchain_file(d, file_path):
 
     native_toolchain = {
         'toolchain_name': 'yocto_native',
+        'metagen_flags': '[]',
         'current_cpu': gn_host_arch_name(d),
         'cc': d.expand('${BUILD_CC}'),
         'cxx': d.expand('${BUILD_CXX}'),
@@ -89,6 +92,10 @@ def write_toolchain_file(d, file_path):
     }
     target_toolchain = {
         'toolchain_name': 'yocto_target',
+        'metagen_flags': json.dumps([
+            d.expand('--target=${TARGET_SYS}'),
+            d.expand('--sysroot=${STAGING_DIR_TARGET}'),
+        ]),
         'current_cpu': gn_target_arch_name(d),
         'cc': d.expand('${CC}'),
         'cxx': d.expand('${CXX}'),
