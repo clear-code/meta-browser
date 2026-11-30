@@ -108,14 +108,13 @@ diff --git a/build/rust/gni_impl/filter_clang_args.py b/build/rust/gni_impl/filt
 index 7775242fc0..5a40995c16 100644
 --- a/build/rust/gni_impl/filter_clang_args.py
 +++ b/build/rust/gni_impl/filter_clang_args.py
-@@ -54,6 +54,12 @@ def filter_clang_args(clangargs):
+@@ -54,6 +54,11 @@ def filter_clang_args(clangargs):
                      i += 2
                      continue
  
 +            # Filter out ARM-specific flags that aren't supported on other architectures
-+            if args[i].startswith('-mbranch-protection'):
-+                continue  # Skip this argument
-+            if args[i].startswith('-mfpu='):
++            if arg.startswith(('-mbranch-protection', '-mfpu=')):
++                i += 1
 +                continue
 +
              if arg == '-ftime-trace':
