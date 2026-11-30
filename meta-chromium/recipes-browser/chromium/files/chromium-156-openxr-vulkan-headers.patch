@@ -1,0 +1,18 @@
+From: Takuro Ashie <ashie@clear-code.com>
+Subject: [PATCH] openxr: expose Vulkan headers with Linux graphics definitions
+
+The Linux config defines XR_USE_GRAPHICS_API_VULKAN. Supply its Vulkan
+header include directory to loader sources and consumers of the config.
+
+Upstream-Status: Pending
+
+--- a/third_party/openxr/BUILD.gn
++++ b/third_party/openxr/BUILD.gn
+@@ -227,6 +227,7 @@
+         "XR_USE_GRAPHICS_API_D3D11",
+       ]
+     } else if (is_linux) {
++      include_dirs = [ "//third_party/vulkan-headers/src/include" ]
+       defines = [
+         "XRLOADER_DISABLE_EXCEPTION_HANDLING",
+         "XR_OS_LINUX",
